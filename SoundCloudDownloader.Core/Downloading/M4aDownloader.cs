@@ -31,7 +31,7 @@ internal static class M4aDownloader
     {
         var transcoding =
             PickAacTranscoding(track)
-            ?? throw new InvalidOperationException(
+            ?? throw new NoAacStreamException(
                 "This track has no AAC stream, so an .m4a file cannot be made from it"
             );
 
