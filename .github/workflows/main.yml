@@ -67,18 +67,27 @@ jobs:
           dotnet-version: 9.0.x
 
       - name: Publish app
-        run: >
-          dotnet publish SoundCloudDownloader
-          -p:Version=${{ github.ref_type == 'tag' && github.ref_name || format('999.9.9-ci-{0}', github.sha) }}
-          -p:CSharpier_Bypass=true
-          -p:TrimMode=link
-          -p:IncludeNativeLibrariesForSelfExtract=true
-          -p:DebugType=None
-          -p:DebugSymbols=false
-          --output SoundCloudDownloader/bin/publish
-          --configuration Release
-          --runtime ${{ matrix.rid }}
-          --self-contained
+        shell: bash
+        env:
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+          SHA: ${{ github.sha }}
+        run: |
+          # NuGet rejects a leading "v" in the version, so "v1.0.0" becomes "1.0.0".
+          VERSION="999.9.9-ci-$SHA"
+          if [ "$REF_TYPE" = "tag" ]; then VERSION="${REF_NAME#v}"; fi
+
+          dotnet publish SoundCloudDownloader \
+            -p:Version="$VERSION" \
+            -p:CSharpier_Bypass=true \
+            -p:TrimMode=link \
+            -p:IncludeNativeLibrariesForSelfExtract=true \
+            -p:DebugType=None \
+            -p:DebugSymbols=false \
+            --output SoundCloudDownloader/bin/publish \
+            --configuration Release \
+            --runtime ${{ matrix.rid }} \
+            --self-contained
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
