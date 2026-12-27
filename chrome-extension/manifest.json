@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "SoundCloud to VirtualDJ (M4A)",
+  "version": "0.1.0",
+  "description": "Download SoundCloud tracks as tagged .m4a files for VirtualDJ.",
+  "minimum_chrome_version": "116",
+  "permissions": ["downloads", "offscreen"],
+  "host_permissions": [
+    "https://soundcloud.com/*",
+    "https://api-v2.soundcloud.com/*",
+    "https://*.sndcdn.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://soundcloud.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
