@@ -32,7 +32,7 @@ public partial class DownloadMultipleSetupViewModel(
     public partial string SelectedContainer { get; set; } = "Mp3";
     public ObservableCollection<Track> SelectedTracks { get; } = [];
 
-    public IReadOnlyList<string> AvailableContainers { get; } = ["Mp3"];
+    public IReadOnlyList<string> AvailableContainers { get; } = ["Mp3", "M4a"];
 
     [RelayCommand]
     private void Initialize()

@@ -26,7 +26,7 @@ public partial class DownloadSingleSetupViewModel(
     public partial Track? Track { get; set; }
 
     [ObservableProperty]
-    public partial IReadOnlyList<string>? AvailableDownloadOptions { get; set; } = ["Mp3"];
+    public partial IReadOnlyList<string>? AvailableDownloadOptions { get; set; } = ["Mp3", "M4a"];
 
     [ObservableProperty]
     public partial string? SelectedDownloadOption { get; set; }

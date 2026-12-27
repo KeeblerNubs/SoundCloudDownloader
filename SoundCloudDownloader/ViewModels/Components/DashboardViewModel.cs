@@ -101,7 +101,11 @@ public partial class DashboardViewModel : ViewModelBase
                 download.CancellationToken
             );
 
-            if (_settingsService.ShouldInjectTags)
+            // M4A files already get their full tag set from the downloader. The TagLib pass
+            // would replace the artist with the uploader name, so it is skipped for them.
+            var isM4a = Path.GetExtension(download.FilePath!)
+                .Equals(".m4a", StringComparison.OrdinalIgnoreCase);
+            if (_settingsService.ShouldInjectTags && !isM4a)
             {
                 try
                 {
