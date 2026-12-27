@@ -1,0 +1,10 @@
+{
+  "name": "soundcloud-virtualdj-m4a",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Chrome extension that saves SoundCloud tracks as tagged M4A files for VirtualDJ.",
+  "scripts": {
+    "test": "node test/run.mjs"
+  }
+}
