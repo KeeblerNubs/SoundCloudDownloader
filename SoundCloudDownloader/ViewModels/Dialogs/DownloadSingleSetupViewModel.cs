@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
@@ -26,7 +26,7 @@ public partial class DownloadSingleSetupViewModel(
     public partial Track? Track { get; set; }
 
     [ObservableProperty]
-    public partial IReadOnlyList<string>? AvailableDownloadOptions { get; set; } = ["Mp3", "M4a"];
+    public partial IReadOnlyList<string>? AvailableDownloadOptions { get; set; } = ["M4a"];
 
     [ObservableProperty]
     public partial string? SelectedDownloadOption { get; set; }
@@ -34,9 +34,8 @@ public partial class DownloadSingleSetupViewModel(
     [RelayCommand]
     private void Initialize()
     {
-        SelectedDownloadOption = AvailableDownloadOptions?.FirstOrDefault(o =>
-            o == settingsService.LastContainer
-        );
+        // M4a is the only format, so it is always the selection
+        SelectedDownloadOption = AvailableDownloadOptions?.FirstOrDefault();
     }
 
     [RelayCommand]
