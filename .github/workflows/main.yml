@@ -75,7 +75,14 @@ jobs:
         run: |
           # NuGet rejects a leading "v" in the version, so "v1.0.0" becomes "1.0.0".
           VERSION="999.9.9-ci-$SHA"
-          if [ "$REF_TYPE" = "tag" ]; then VERSION="${REF_NAME#v}"; fi
+          if [ "$REF_TYPE" = "tag" ]; then
+            VERSION="${REF_NAME#v}"
+            # Fail here with a clear message instead of a generic restore error later
+            if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(\.[0-9]+)?$ ]]; then
+              echo "::error::Tag '$REF_NAME' is not a version. Use a tag such as v1.0.2."
+              exit 1
+            fi
+          fi
 
           dotnet publish SoundCloudDownloader \
             -p:Version="$VERSION" \
