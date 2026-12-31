@@ -17,7 +17,7 @@ public class MediaTagInjector
             mediaFile.SetDescription(track.Description);
 
         mediaFile.SetComment(
-            "Downloaded using SoundCloudDownloader (https://github.com/jerry08/SoundCloudDownloader)"
+            "Downloaded using SoundCloudDownloader (https://github.com/KeeblerNubs/SoundCloudDownloader)"
                 + Environment.NewLine
                 + $"Track: {track.Title}"
                 + Environment.NewLine
