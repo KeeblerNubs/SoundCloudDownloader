@@ -8,12 +8,22 @@ using SoundCloudDownloader.Framework;
 namespace SoundCloudDownloader.Services;
 
 [INotifyPropertyChanged]
-public partial class SettingsService()
-    : SettingsBase(
-        Path.Combine(AppContext.BaseDirectory, "Settings.dat"),
-        SerializerContext.Default
-    )
+public partial class SettingsService() : SettingsBase(GetFilePath(), SerializerContext.Default)
 {
+    private static string GetFilePath()
+    {
+        if (!OperatingSystem.IsMacOS())
+            return Path.Combine(AppContext.BaseDirectory, "Settings.dat");
+
+        var homeDir = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+        if (string.IsNullOrWhiteSpace(homeDir))
+            return Path.Combine(AppContext.BaseDirectory, "Settings.dat");
+
+        var dir = Path.Combine(homeDir, "Library", "Application Support", "SoundCloudDownloader");
+        Directory.CreateDirectory(dir);
+        return Path.Combine(dir, "Settings.dat");
+    }
+
     [ObservableProperty]
     public partial ThemeVariant Theme { get; set; }
 

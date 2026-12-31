@@ -1,4 +1,4 @@
-﻿# SoundCloudDownloader
+# SoundCloudDownloader
 
 ![Made in Guyana](https://img.shields.io/badge/made_in-guyana-ffd700.svg?labelColor=0057b7)
 [![Release](https://img.shields.io/github/release/KeeblerNubs/SoundCloudDownloader.svg)](https://github.com/KeeblerNubs/SoundCloudDownloader/releases)
@@ -17,18 +17,24 @@ This application uses [**SoundCloudExplode**](https://github.com/jerry08/SoundCl
 Each release includes:
 
 - **Windows 10 and 11:** `SoundCloudDownloader-<version>-Setup-x64.exe` (installer, recommended). Zips are also provided for `win-x64`, `win-arm64` and `win-x86`.
-- **macOS:** `SoundCloudDownloader-<version>-osx-arm64.dmg` (Apple Silicon) or `...-osx-x64.dmg` (Intel). Open the DMG and drag the app to Applications. Zips are also provided.
+- **macOS:** `SoundCloudDownloader-<version>-osx-universal.dmg` (Universal — Apple Silicon and Intel). Open the DMG, drag the app to Applications, and follow `HOW TO OPEN.txt` inside the DMG. Zips are also provided for `osx-arm64` and `osx-x64`.
 - **Linux:** `SoundCloudDownloader.linux-x64.zip`
 
 ### macOS first launch
 
-The macOS app is not signed or notarized, so macOS blocks it the first time. After dragging it to Applications, open Terminal and run:
+The macOS app is ad-hoc signed, not signed with a paid Apple Developer ID or notarized, so macOS quarantines downloads from a browser. After dragging `SoundCloudDownloader.app` to Applications, open Terminal and run:
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/SoundCloudDownloader.app
 ```
 
-Then open the app normally. If you used the zip instead, unzip it, run `chmod +x SoundCloudDownloader`, then the same `xattr` command on the folder.
+Then open the app normally. If macOS still reports it as damaged (for example on older releases), also re-sign it locally:
+
+```bash
+codesign --force --deep --sign - /Applications/SoundCloudDownloader.app
+```
+
+If you used one of the zips instead, unzip it, run `chmod +x SoundCloudDownloader`, then the same `xattr` command on the folder. On macOS, settings are stored at `~/Library/Application Support/SoundCloudDownloader/Settings.dat`.
 
 ## Features
 

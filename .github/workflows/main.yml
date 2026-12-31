@@ -281,12 +281,6 @@ jobs:
       - release
       - pack
 
-    strategy:
-      matrix:
-        rid:
-          - osx-arm64
-          - osx-x64
-
     runs-on: macos-latest
     timeout-minutes: 20
 
@@ -298,22 +292,33 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Download macOS app
+      - name: Download macOS arm64 app
         uses: actions/download-artifact@v4
         with:
-          name: SoundCloudDownloader.${{ matrix.rid }}
-          path: dist/${{ matrix.rid }}
+          name: SoundCloudDownloader.osx-arm64
+          path: dist/osx-arm64
 
-      - name: Build DMG
+      - name: Download macOS x64 app
+        uses: actions/download-artifact@v4
+        with:
+          name: SoundCloudDownloader.osx-x64
+          path: dist/osx-x64
+
+      - name: Build universal DMG
         env:
           VERSION: ${{ needs.version.outputs.version }}
         run: |
-          installer/macos/make-dmg.sh "$VERSION" "dist/${{ matrix.rid }}" "dist/SoundCloudDownloader-$VERSION-${{ matrix.rid }}.dmg"
+          installer/macos/make-dmg.sh \
+            "$VERSION" \
+            "dist/osx-arm64" \
+            "dist/osx-x64" \
+            "dist/SoundCloudDownloader-$VERSION-osx-universal.dmg" \
+            "$GITHUB_WORKSPACE/favicon.ico"
 
-      - name: Upload installer to the release
+      - name: Upload universal DMG to the release
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           TAG: ${{ needs.version.outputs.tag }}
           VERSION: ${{ needs.version.outputs.version }}
-        run: gh release upload "$TAG" "dist/SoundCloudDownloader-$VERSION-${{ matrix.rid }}.dmg" --repo "$REPO" --clobber
+        run: gh release upload "$TAG" "dist/SoundCloudDownloader-$VERSION-osx-universal.dmg" --repo "$REPO" --clobber

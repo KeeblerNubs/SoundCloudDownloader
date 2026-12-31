@@ -1,0 +1,35 @@
+SoundCloudDownloader for macOS (Universal: Apple Silicon & Intel)
+=================================================================
+
+This app is ad-hoc signed, not notarized with a paid Apple Developer ID.
+Because browsers add Apple's quarantine flag to downloaded files, macOS may
+block the first launch or say the app "is damaged and can't be opened."
+
+How to install and open:
+
+1. Drag SoundCloudDownloader.app into the Applications folder in this window.
+
+2. Open Terminal:
+   Press Command + Space, type Terminal, and press Return.
+
+3. Remove Apple's quarantine flag by pasting this command and pressing Return:
+
+   xattr -dr com.apple.quarantine /Applications/SoundCloudDownloader.app
+
+   Tip: If you placed the app somewhere else, type:
+     xattr -dr com.apple.quarantine 
+   (with a trailing space), drag SoundCloudDownloader.app into Terminal,
+   and press Return.
+
+4. Open SoundCloudDownloader from Applications or Spotlight.
+
+If macOS still refuses to open the app:
+- Run this in Terminal to re-sign the app locally, then try again:
+
+  codesign --force --deep --sign - /Applications/SoundCloudDownloader.app
+
+- Or go to System Settings > Privacy & Security, scroll down, and click
+  "Open Anyway" if a prompt for SoundCloudDownloader appears.
+
+Note: Settings are saved to:
+  ~/Library/Application Support/SoundCloudDownloader/Settings.dat
