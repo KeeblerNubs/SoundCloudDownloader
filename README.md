@@ -22,13 +22,18 @@ Each release includes:
 
 ### macOS first launch
 
-The macOS app is not signed or notarized, so macOS blocks it the first time. After dragging it to Applications, open Terminal and run:
+The macOS app is ad-hoc signed but not notarized by Apple, so the first launch needs one extra step:
+
+1. Drag **SoundCloudDownloader** to Applications.
+2. Open it. macOS says it can't be verified. Click **Done**.
+3. Open **System Settings → Privacy & Security**, scroll to the message about SoundCloudDownloader, and click **Open Anyway**. Confirm once.
+
+If macOS still says the app is damaged, run this in Terminal and open the app again:
 
 ```bash
 xattr -dr com.apple.quarantine /Applications/SoundCloudDownloader.app
 ```
 
-Then open the app normally. If you used the zip instead, unzip it, run `chmod +x SoundCloudDownloader`, then the same `xattr` command on the folder.
 
 ## Features
 

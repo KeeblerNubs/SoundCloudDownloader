@@ -142,6 +142,17 @@ jobs:
             --runtime ${{ matrix.rid }} \
             --self-contained
 
+      - name: Sign macOS binaries
+        if: startsWith(matrix.rid, 'osx-')
+        # Apple Silicon refuses unsigned code and reports the app as "damaged".
+        # An ad-hoc signature (-) is enough to run; it is not a developer ID.
+        run: |
+          cd SoundCloudDownloader/bin/publish
+          for f in SoundCloudDownloader *.dylib; do
+            [ -f "$f" ] && codesign --force --sign - "$f"
+          done
+          codesign --verify --verbose=2 SoundCloudDownloader
+
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
