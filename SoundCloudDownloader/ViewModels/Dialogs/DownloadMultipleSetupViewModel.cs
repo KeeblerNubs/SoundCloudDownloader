@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.IO;
 using System.Linq;
@@ -29,15 +29,15 @@ public partial class DownloadMultipleSetupViewModel(
     public partial IReadOnlyList<Track>? AvailableTracks { get; set; }
 
     [ObservableProperty]
-    public partial string SelectedContainer { get; set; } = "Mp3";
+    public partial string SelectedContainer { get; set; } = "M4a";
     public ObservableCollection<Track> SelectedTracks { get; } = [];
 
-    public IReadOnlyList<string> AvailableContainers { get; } = ["Mp3", "M4a"];
+    public IReadOnlyList<string> AvailableContainers { get; } = ["M4a"];
 
     [RelayCommand]
     private void Initialize()
     {
-        SelectedContainer = settingsService.LastContainer;
+        SelectedContainer = "M4a";
         SelectedTracks.CollectionChanged += (_, _) => ConfirmCommand.NotifyCanExecuteChanged();
     }
 

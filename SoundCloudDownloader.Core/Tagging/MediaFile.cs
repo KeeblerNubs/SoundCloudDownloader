@@ -25,6 +25,8 @@ internal partial class MediaFile(TagFile file) : IDisposable
 
     public void SetComment(string comment) => file.Tag.Comment = comment;
 
+    public void SetYear(uint year) => file.Tag.Year = year;
+
     public void Save()
     {
         file.Tag.DateTagged = DateTime.Now;

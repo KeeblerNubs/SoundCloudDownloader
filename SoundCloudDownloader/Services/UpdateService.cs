@@ -12,7 +12,7 @@ public class UpdateService(SettingsService settingsService) : IDisposable
     private readonly IUpdateManager? _updateManager = OperatingSystem.IsWindows()
         ? new UpdateManager(
             new GithubPackageResolver(
-                "jerry08",
+                "KeeblerNubs",
                 "SoundCloudDownloader",
                 // Examples:
                 // SoundCloudDownloader.win-arm64.zip

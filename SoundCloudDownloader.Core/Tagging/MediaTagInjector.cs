@@ -17,7 +17,7 @@ public class MediaTagInjector
             mediaFile.SetDescription(track.Description);
 
         mediaFile.SetComment(
-            "Downloaded using SoundCloudDownloader (https://github.com/jerry08/SoundCloudDownloader)"
+            "Downloaded using SoundCloudDownloader (https://github.com/KeeblerNubs/SoundCloudDownloader)"
                 + Environment.NewLine
                 + $"Track: {track.Title}"
                 + Environment.NewLine
@@ -56,13 +56,20 @@ public class MediaTagInjector
     private static void InjectTrackMetadata(MediaFile mediaFile, Track track)
     {
         mediaFile.SetTitle(track.Title!);
-        mediaFile.SetPerformers([track.User!.Username!]);
+
+        // Same artist rule as the M4A tags: publisher artist first, uploader name as fallback
+        var publisherArtist = track.PublisherMetadata?.Artist;
+        mediaFile.SetPerformers(
+            [!string.IsNullOrWhiteSpace(publisherArtist) ? publisherArtist : track.User!.Username!]
+        );
 
         if (!string.IsNullOrWhiteSpace(track.PlaylistName))
             mediaFile.SetAlbum(track.PlaylistName);
 
         if (!string.IsNullOrWhiteSpace(track.Genre))
             mediaFile.SetGenre(track.Genre);
+
+        mediaFile.SetYear((uint)track.CreatedAt.Year);
     }
 
     private async Task InjectThumbnailAsync(

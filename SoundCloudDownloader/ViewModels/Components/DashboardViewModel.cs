@@ -94,12 +94,32 @@ public partial class DashboardViewModel : ViewModelBase
 
             download.Status = DownloadStatus.Started;
 
-            await downloader.DownloadAsync(
-                download.FilePath!,
-                download.Track!,
-                download.Progress.Merge(progress),
-                download.CancellationToken
-            );
+            try
+            {
+                await downloader.DownloadAsync(
+                    download.FilePath!,
+                    download.Track!,
+                    download.Progress.Merge(progress),
+                    download.CancellationToken
+                );
+            }
+            catch (NoAacStreamException)
+            {
+                // The track has no AAC stream, so retry it as MP3 with the same tags
+                var placeholderPath = download.FilePath!;
+                var mp3Path = PathEx.EnsureUniquePath(
+                    Path.ChangeExtension(placeholderPath, ".Mp3")
+                );
+                File.Delete(placeholderPath);
+
+                download.FilePath = mp3Path;
+                await downloader.DownloadAsync(
+                    mp3Path,
+                    download.Track!,
+                    download.Progress.Merge(progress),
+                    download.CancellationToken
+                );
+            }
 
             // M4A files already get their full tag set from the downloader. The TagLib pass
             // would replace the artist with the uploader name, so it is skipped for them.

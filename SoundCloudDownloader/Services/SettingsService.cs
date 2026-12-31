@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Text.Json.Serialization;
 using Cogwheel;
@@ -33,7 +33,7 @@ public partial class SettingsService()
     public partial int ParallelLimit { get; set; } = 5;
 
     [ObservableProperty]
-    public partial string LastContainer { get; set; } = "Mp3";
+    public partial string LastContainer { get; set; } = "M4a";
 }
 
 public partial class SettingsService

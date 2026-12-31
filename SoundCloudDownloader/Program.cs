@@ -17,7 +17,8 @@ public static class Program
 
     public static bool IsDevelopmentBuild { get; } = Version.Major is <= 0 or >= 999;
 
-    public static string ProjectUrl { get; } = "https://github.com/jerry08/SoundCloudDownloader";
+    public static string ProjectUrl { get; } =
+        "https://github.com/KeeblerNubs/SoundCloudDownloader";
 
     public static string ProjectReleasesUrl { get; } = $"{ProjectUrl}/releases";
 
