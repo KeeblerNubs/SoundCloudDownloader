@@ -34,6 +34,11 @@ cat > "$APP/Contents/Info.plist" <<PLIST
 </plist>
 PLIST
 
+# Ad-hoc sign the whole bundle after it is complete. Without a signature Apple Silicon
+# reports the app as "damaged". This is not a developer ID, so Gatekeeper still asks once.
+codesign --force --deep --sign - "$APP"
+codesign --verify --deep --strict "$APP"
+
 ln -s /Applications "$WORK/Applications"
 rm -f "$OUT"
 hdiutil create -quiet -volname "SoundCloudDownloader $VERSION" -srcfolder "$WORK" -ov -format UDZO "$OUT"
