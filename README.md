@@ -14,19 +14,21 @@ This application uses [**SoundCloudExplode**](https://github.com/jerry08/SoundCl
 
 - 🟢 **[Stable release](https://github.com/KeeblerNubs/SoundCloudDownloader/releases/latest)**
 
-Each release includes zips for:
+Each release includes:
 
-- Windows 10 and 11: `SoundCloudDownloader.win-x64.zip` (most PCs), `win-arm64`, `win-x86`
-- Linux: `SoundCloudDownloader.linux-x64.zip`
-- macOS: `SoundCloudDownloader.osx-arm64.zip` (Apple Silicon) and `SoundCloudDownloader.osx-x64.zip` (Intel)
+- **Windows 10 and 11:** `SoundCloudDownloader-<version>-Setup-x64.exe` (installer, recommended). Zips are also provided for `win-x64`, `win-arm64` and `win-x86`.
+- **macOS:** `SoundCloudDownloader-<version>-osx-arm64.dmg` (Apple Silicon) or `...-osx-x64.dmg` (Intel). Open the DMG and drag the app to Applications. Zips are also provided.
+- **Linux:** `SoundCloudDownloader.linux-x64.zip`
 
 ### macOS first launch
 
-The macOS app is not signed or notarized, so macOS blocks it the first time. To open it:
+The macOS app is not signed or notarized, so macOS blocks it the first time. After dragging it to Applications, open Terminal and run:
 
-1. Unzip the file and open Terminal in that folder.
-2. Run `chmod +x SoundCloudDownloader` and then `xattr -dr com.apple.quarantine .`
-3. Start it with `./SoundCloudDownloader`, or right-click the file, choose **Open**, and confirm.
+```bash
+xattr -dr com.apple.quarantine /Applications/SoundCloudDownloader.app
+```
+
+Then open the app normally. If you used the zip instead, unzip it, run `chmod +x SoundCloudDownloader`, then the same `xattr` command on the folder.
 
 ## Features
 

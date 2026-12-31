@@ -226,3 +226,94 @@ jobs:
           SoundCloudDownloader.${{ matrix.rid }}.zip
           --repo "$REPO"
           --clobber
+
+  windows-installer:
+    needs:
+      - version
+      - release
+      - pack
+
+    runs-on: windows-latest
+    timeout-minutes: 20
+
+    permissions:
+      actions: read
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download Windows app
+        uses: actions/download-artifact@v4
+        with:
+          name: SoundCloudDownloader.win-x64
+          path: dist/win-x64
+
+      - name: Install Inno Setup
+        run: choco install innosetup --no-progress -y
+
+      - name: Build Setup.exe
+        env:
+          VERSION: ${{ needs.version.outputs.version }}
+        run: |
+          $iscc = Get-ChildItem "${env:ProgramFiles(x86)}\Inno Setup*\ISCC.exe" | Select-Object -First 1
+          if (-not $iscc) { throw "ISCC.exe not found after installing Inno Setup" }
+          & $iscc.FullName `
+            "/DMyAppVersion=$env:VERSION" `
+            "/DSourceDir=$env:GITHUB_WORKSPACE\dist\win-x64" `
+            "/DOutputDir=$env:GITHUB_WORKSPACE\dist" `
+            "/DIconFile=$env:GITHUB_WORKSPACE\favicon.ico" `
+            "$env:GITHUB_WORKSPACE\installer\windows\setup.iss"
+          if ($LASTEXITCODE -ne 0) { throw "ISCC failed with exit code $LASTEXITCODE" }
+
+      - name: Upload installer to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          TAG: ${{ needs.version.outputs.tag }}
+          VERSION: ${{ needs.version.outputs.version }}
+        run: gh release upload "$env:TAG" "dist/SoundCloudDownloader-${env:VERSION}-Setup-x64.exe" --repo "$env:REPO" --clobber
+
+  macos-installer:
+    needs:
+      - version
+      - release
+      - pack
+
+    strategy:
+      matrix:
+        rid:
+          - osx-arm64
+          - osx-x64
+
+    runs-on: macos-latest
+    timeout-minutes: 20
+
+    permissions:
+      actions: read
+      contents: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download macOS app
+        uses: actions/download-artifact@v4
+        with:
+          name: SoundCloudDownloader.${{ matrix.rid }}
+          path: dist/${{ matrix.rid }}
+
+      - name: Build DMG
+        env:
+          VERSION: ${{ needs.version.outputs.version }}
+        run: |
+          installer/macos/make-dmg.sh "$VERSION" "dist/${{ matrix.rid }}" "dist/SoundCloudDownloader-$VERSION-${{ matrix.rid }}.dmg"
+
+      - name: Upload installer to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          TAG: ${{ needs.version.outputs.tag }}
+          VERSION: ${{ needs.version.outputs.version }}
+        run: gh release upload "$TAG" "dist/SoundCloudDownloader-$VERSION-${{ matrix.rid }}.dmg" --repo "$REPO" --clobber
