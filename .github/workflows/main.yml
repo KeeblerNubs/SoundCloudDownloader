@@ -150,7 +150,10 @@ jobs:
       - name: Create package
         # Change into the artifacts directory to avoid including the directory itself in the zip archive
         working-directory: SoundCloudDownloader/
-        run: zip -r ../SoundCloudDownloader.${{ matrix.rid }}.zip .
+        # upload-artifact drops the executable bit, so macOS and Linux builds need it restored before zipping
+        run: |
+          chmod +x SoundCloudDownloader 2>/dev/null || true
+          zip -r ../SoundCloudDownloader.${{ matrix.rid }}.zip .
 
       - name: Upload release asset
         env:
