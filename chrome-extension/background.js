@@ -91,12 +91,27 @@ async function saveBytes(bytes, filename) {
       justification: 'Create a blob URL for the generated M4A file so chrome.downloads can save it.',
     });
   }
+
+  // One runtime message is capped at 64 MiB, so send the file in chunks.
+  // slice() copies only the range; a subarray would clone the whole buffer each time.
+  const id = crypto.randomUUID();
+  for (let start = 0; start < bytes.byteLength; start += CHUNK_BYTES) {
+    await chrome.runtime.sendMessage({
+      target: 'offscreen',
+      type: 'chunk',
+      id,
+      bytes: bytes.slice(start, start + CHUNK_BYTES),
+    });
+  }
+
   const response = await chrome.runtime.sendMessage({
     target: 'offscreen',
     type: 'makeBlobUrl',
-    bytes,
+    id,
     mimeType: 'audio/mp4',
   });
   if (!response?.url) throw new Error(response?.error ?? 'could not prepare the file for saving');
   await chrome.downloads.download({ url: response.url, filename, saveAs: false, conflictAction: 'uniquify' });
 }
+
+const CHUNK_BYTES = 16 * 1024 * 1024;
